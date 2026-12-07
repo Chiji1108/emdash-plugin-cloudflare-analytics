@@ -288,7 +288,10 @@ describe("report page", () => {
 	});
 
 	it("rejects a time zone that does not exist", async () => {
-		await connectedHost("Mars/Olympus");
+		// The settings form only offers listed zones, so the bad value is stored directly
+		// (as one typed before the setting became a list would be).
+		await connectedHost();
+		await host!.fixtures.plugin.setting("timeZone", "Mars/Olympus");
 		const page = await host!.admin.loadPage("/report");
 		expect(page.blocks[0]).toMatchObject({ type: "banner", variant: "error" });
 		expect(host!.http.requests()).toHaveLength(0);
