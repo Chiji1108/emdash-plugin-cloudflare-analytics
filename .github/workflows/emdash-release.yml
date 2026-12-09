@@ -37,9 +37,8 @@ jobs:
           persist-credentials: false
 
       - name: "Set up pnpm"
+        # No "version" here: the action refuses one that differs from "packageManager" in package.json.
         uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
-        with:
-          version: 11
 
       - name: "Set up Node.js"
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
