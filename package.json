@@ -43,7 +43,7 @@
 		"release:setup": "emdash-plugin release setup",
 		"registry:login": "emdash-plugin login",
 		"registry:publish": "emdash-plugin publish",
-		"prepublishOnly": "pnpm run validate && pnpm run typecheck && pnpm run build"
+		"prepublishOnly": "pnpm run typecheck && pnpm run test && pnpm run build"
 	},
 	"peerDependencies": {
 		"emdash": ">=1.4.0"
