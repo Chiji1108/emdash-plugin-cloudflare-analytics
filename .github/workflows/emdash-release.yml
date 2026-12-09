@@ -1,15 +1,10 @@
 name: "Publish EmDash plugins"
 
 on:
+  # Tags only: a manual run would publish whatever branch it was started from.
   push:
     tags:
       - "*@*"
-  workflow_dispatch:
-    inputs:
-      package:
-        description: "Plugin ID to publish"
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -49,14 +44,21 @@ jobs:
       - name: "Install dependencies"
         run: pnpm install --frozen-lockfile
 
+      # A published version cannot be replaced, so the tagged commit is checked first.
+      - name: "Typecheck"
+        run: pnpm typecheck
+
+      - name: "Test"
+        run: pnpm test
+
       - name: "Prepare plugin release"
         id: prepare
         shell: bash
         env:
-          EMDASH_RELEASE_SELECTOR: ${{ inputs.package || github.ref_name }}
+          EMDASH_RELEASE_SELECTOR: ${{ github.ref_name }}
         run: |
           set -euo pipefail
-          pnpm dlx @emdash-cms/plugin-cli@0.13.5 release prepare "${EMDASH_RELEASE_SELECTOR}" --dir . --out-dir .emdash-release
+          pnpm exec emdash-plugin release prepare "${EMDASH_RELEASE_SELECTOR}" --dir . --out-dir .emdash-release
 
       - name: "Create build provenance"
         id: attest
@@ -71,3 +73,17 @@ jobs:
           publisher-did: ${{ steps.prepare.outputs.publisher-did }}
           bundle-file: ${{ steps.prepare.outputs.bundle-file }}
           provenance-file: ${{ steps.attest.outputs.bundle-path }}
+
+  github-release:
+    name: "Create GitHub release"
+    needs: publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # The notes list the pull requests merged since the previous tag.
+      - name: "Create release notes"
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
