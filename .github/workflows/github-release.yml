@@ -1,0 +1,21 @@
+name: GitHub release
+
+# A tag such as cloudflare-analytics@0.7.0 gets a GitHub release whose notes
+# list the pull requests merged since the previous tag.
+on:
+  push:
+    tags:
+      - "*@*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Create release notes
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}

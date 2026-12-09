@@ -93,6 +93,15 @@ pnpm run build
 
 `pnpm run test` builds the plugin and runs it through EmDash's sandbox host with a mocked Cloudflare API.
 
+Every pull request runs the same checks in GitHub Actions.
+
+## Release
+
+1. Bump `version` in `package.json` and merge it to `main`.
+2. Tag that commit `cloudflare-analytics@<version>` and push the tag.
+
+The tag gets a GitHub release with notes listing the pull requests merged since the previous tag. Publish to the plugin registry with `pnpm run registry:publish`.
+
 ## License
 
 MIT
