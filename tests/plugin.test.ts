@@ -11,13 +11,13 @@ afterEach(async () => {
 	host = undefined;
 });
 
-async function connectedHost(timeZone = "Asia/Tokyo") {
+async function connectedHost() {
 	host = await createPluginRuntimeTestHost({ site: { url: "https://example.com" } });
 	await host.actions.plugin.updateSettings({
 		accountId: "account-1",
 		siteTag: "site-1",
 		apiToken: "token-1",
-		timeZone,
+		timeZone: "Asia/Tokyo",
 	});
 	return host;
 }
