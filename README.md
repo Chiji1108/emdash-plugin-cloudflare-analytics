@@ -58,6 +58,8 @@ Open **Plugins → cloudflare-analytics → Settings** in the admin and fill in:
 | API token | Create one under **My Profile → API Tokens** with the **Account → Account Analytics → Read** permission, limited to the account above. |
 | Time zone | Pick an IANA time zone, such as `Asia/Tokyo`, from the list (every zone in the IANA database's `zone.tab`, plus `UTC`). Days in the report start at midnight in this zone. The default is `UTC`. |
 
+If you typed a time zone name in a version before the list, and that name is not in the list (for example `Asia/Calcutta` or `Japan`), the report keeps working, but the settings will not save until you pick a time zone from the list.
+
 ## How it reads data
 
 The plugin queries the `rumPageloadEventsAdaptiveGroups` dataset of the [GraphQL Analytics API](https://developers.cloudflare.com/analytics/graphql-api/) and leaves out traffic Cloudflare marks as bots.
