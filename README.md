@@ -56,7 +56,7 @@ Open **Plugins → cloudflare-analytics → Settings** in the admin and fill in:
 | Account ID | The account home page of the Cloudflare dashboard. |
 | Site tag | Open the site under **Analytics & Logs → Web Analytics**. The tag is the last part of the page URL. It is not the token in the beacon snippet. |
 | API token | Create one under **My Profile → API Tokens** with the **Account → Account Analytics → Read** permission, limited to the account above. |
-| Time zone | An IANA name such as `Asia/Tokyo`. Days in the report start at midnight in this zone. The default is `UTC`. |
+| Time zone | Pick an IANA time zone, such as `Asia/Tokyo`, from the list (every zone in the IANA database's `zone.tab`, plus `UTC`). Days in the report start at midnight in this zone. The default is `UTC`. |
 
 ## How it reads data
 

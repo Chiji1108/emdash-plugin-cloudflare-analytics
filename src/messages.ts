@@ -40,7 +40,7 @@ const en = {
 	setupDescription:
 		"Enter your Cloudflare account ID, the site tag of your Web Analytics site, and an API token with Account Analytics Read permission.",
 	openSettings: "Open settings",
-	invalidTimeZone: (timeZone: string) => `"${timeZone}" is not a time zone. Use a name such as Asia/Tokyo.`,
+	invalidTimeZone: (timeZone: string) => `"${timeZone}" is not a time zone. Choose one in the settings.`,
 	loadFailed: "Could not load Cloudflare Web Analytics",
 	sampled: (interval: number) => `Cloudflare answered from a 1-in-${interval} sample, so these numbers are estimates.`,
 };
@@ -89,7 +89,7 @@ const ja: Messages = {
 	setupDescription:
 		"Cloudflare のアカウント ID、Web Analytics のサイトタグ、Account Analytics の読み取り権限がある API トークンを設定してください。",
 	openSettings: "設定を開く",
-	invalidTimeZone: (timeZone) => `「${timeZone}」はタイムゾーンではありません。Asia/Tokyo のような名前を入れてください。`,
+	invalidTimeZone: (timeZone) => `「${timeZone}」はタイムゾーンではありません。設定でタイムゾーンを選び直してください。`,
 	loadFailed: "Cloudflare Web Analytics のデータを読み込めませんでした",
 	sampled: (interval) => `Cloudflare が1/${interval}に間引いたデータから集計したため、数値は推定値です。`,
 };
