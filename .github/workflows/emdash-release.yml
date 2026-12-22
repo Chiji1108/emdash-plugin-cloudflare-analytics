@@ -74,9 +74,41 @@ jobs:
           bundle-file: ${{ steps.prepare.outputs.bundle-file }}
           provenance-file: ${{ steps.attest.outputs.bundle-path }}
 
+  # npm trusts this workflow file and the "npm" environment, so publishing needs no token
+  # and no other job here, such as the one that runs a third-party action, can do it.
+  npm:
+    name: "Publish to npm"
+    needs: publish
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # Exchanged for a short-lived npm credential.
+    steps:
+      - name: "Check out repository"
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - name: "Set up pnpm"
+        uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
+      - name: "Set up Node.js"
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: "Install dependencies"
+        run: pnpm install --frozen-lockfile
+
+      # "prepublishOnly" runs the checks and the build. A tag is not on a branch, so the git checks are off.
+      - name: "Publish package"
+        run: pnpm publish --no-git-checks
+
   github-release:
     name: "Create GitHub release"
-    needs: publish
+    needs: npm
     runs-on: ubuntu-latest
     permissions:
       contents: write
