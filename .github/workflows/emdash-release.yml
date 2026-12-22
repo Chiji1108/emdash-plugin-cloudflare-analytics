@@ -73,6 +73,8 @@ jobs:
           publisher-did: ${{ steps.prepare.outputs.publisher-did }}
           bundle-file: ${{ steps.prepare.outputs.bundle-file }}
           provenance-file: ${{ steps.attest.outputs.bundle-path }}
+          # Without this the job succeeds while a release still awaits approval, and npm would get it first.
+          wait-for-approval: true
 
   # npm trusts this workflow file and the "npm" environment, so publishing needs no token
   # and no other job here, such as the one that runs a third-party action, can do it.
@@ -93,11 +95,12 @@ jobs:
       - name: "Set up pnpm"
         uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
 
+      # No cache: the job above can write it, and this one may publish to npm.
       - name: "Set up Node.js"
         uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: 24
-          cache: pnpm
+          package-manager-cache: false
 
       - name: "Install dependencies"
         run: pnpm install --frozen-lockfile
@@ -108,7 +111,7 @@ jobs:
 
   github-release:
     name: "Create GitHub release"
-    needs: npm
+    needs: publish
     runs-on: ubuntu-latest
     permissions:
       contents: write
